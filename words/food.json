@@ -1,0 +1,34 @@
+[
+    {
+        "id": 1,
+        "category_name": "Томат"
+    },
+    {
+        "id": 2,
+        "category_name": "Картофель"
+    },
+    {
+        "id": 3,
+        "category_name": "Огурец"
+    },
+    {
+        "id": 4,
+        "category_name": "Суп"
+    },
+    {
+        "id": 5,
+        "category_name": "Борщ"
+    },
+    {
+        "id": 6,
+        "category_name": "Гамбургер"
+    },
+    {
+        "id": 7,
+        "category_name": "Макароны"
+    },
+    {
+        "id": 8,
+        "category_name": "Лапша"
+    }
+]
