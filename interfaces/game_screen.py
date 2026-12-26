@@ -40,7 +40,7 @@ class GameScreen(customtkinter.CTkFrame):
         body = customtkinter.CTkFrame(self, fg_color="transparent")
         body.pack(pady=4)
 
-        self.image_label = customtkinter.CTkLabel(body, image=self.images[0])
+        self.image_label = customtkinter.CTkLabel(body, image=self.images[0], text="")
         self.image_label.pack(side="left", padx=15)
 
         self.word_label = customtkinter.CTkLabel(

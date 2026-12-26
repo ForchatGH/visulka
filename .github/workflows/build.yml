@@ -1,0 +1,32 @@
+name: Build
+
+on: [workflow_dispatch]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            sep: ';'
+          - os: ubultu-latest
+            sep: ':'
+          - os: macos-latest
+            sep: ':'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt pyinstaller
+      - run: >
+          pyinstaller --onefile --clean --noconfirm --noconsole
+          --collect-all customtkinter
+          --add-data "img${{ matrix.sep }}img"
+          --name visulka-0.1.0-${{ matrix.os }}
+          main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visulka-0.1.0-${{ matrix.os }}
+          path: dist/
