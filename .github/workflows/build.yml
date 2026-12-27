@@ -5,19 +5,20 @@ on: [workflow_dispatch]
 jobs:
   build-linux:
     runs-on: ubuntu-latest
+    container: ubuntu:24.04
     steps:
       - run: >
-          sudo apt-get update &&
-          sudo apt-get install -y git python3-tk tzdata
+          apt-get update &&
+          DEBIAN_FRONTEND=noninteractive
+          apt-get install -y git python3 python3-dev python3-pip python3-venv python3-tk tzdata
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
       - run: |
-          python --version
-          python -m pip install -r requirements.txt pyinstaller
+          python3 --version
+          python3 -m venv venv
+          venv/bin/python -m pip install --upgrade pip
+          venv/bin/python -m pip install -r requirements.txt pyinstaller
       - run: >
-          pyinstaller --onefile --clean --noconfirm --noconsole
+          venv/bin/pyinstaller --onefile --clean --noconfirm --noconsole
           --collect-all customtkinter
           --add-data "img:img"
           --name visulka-0.1.0-linux
@@ -26,6 +27,7 @@ jobs:
         with:
           name: visulka-0.1.0-linux
           path: dist/
+  
 
   build-windows:
     runs-on: windows-latest
