@@ -20,6 +20,7 @@ jobs:
       - run: >
           venv/bin/pyinstaller --onefile --clean --noconfirm --noconsole
           --collect-all customtkinter
+          --hidden-import PIL._tkinter_finder
           --add-data "img:img"
           --name visulka-0.1.0-linux
           main.py
@@ -40,6 +41,7 @@ jobs:
       - run: >
           pyinstaller --onefile --clean --noconfirm --noconsole
           --collect-all customtkinter
+          --hidden-import PIL._tkinter_finder
           --add-data "img;img"
           --name visulka-0.1.0-windows
           main.py
@@ -59,6 +61,7 @@ jobs:
       - run: >
           pyinstaller --onefile --clean --noconfirm --noconsole
           --collect-all customtkinter
+          --hidden-import PIL._tkinter_finder
           --add-data "img:img"
           --name visulka-0.1.0-macos
           main.py
