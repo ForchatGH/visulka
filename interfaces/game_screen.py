@@ -1,6 +1,7 @@
 import random
 from pathlib import Path
 
+from i18n import i18n
 import customtkinter
 from tkinter import messagebox
 from PIL import Image
@@ -33,7 +34,7 @@ class GameScreen(customtkinter.CTkFrame):
 
     def _build_ui(self):
         customtkinter.CTkButton(
-            self, text="<- Назад", width=120,
+            self, text=i18n.tr("game_back"), width=120,
             command=lambda: self.master.show(self.master.categories_frame)
         ).pack(pady=(10, 4))
 
@@ -60,7 +61,7 @@ class GameScreen(customtkinter.CTkFrame):
                 self.letter_buttons[letter] = btn
         
         self.restart_btn = customtkinter.CTkButton(
-            self, text="Ещё раз", width=140,
+            self, text=i18n.tr("game_again"), width=140,
             command=self.master.restart_game
         )
         self.restart_btn.pack(pady=6)
@@ -95,11 +96,11 @@ class GameScreen(customtkinter.CTkFrame):
         
         if win:
             messagebox.showinfo(
-                "Победа!",
-                f"Вы отгадали слово: {self.word.capitalize()}"
+                i18n.tr("game_win_title"),
+                i18n.tr("game_win_msg", word=self.word.capitalize())
             )
         else:
             messagebox.showinfo(
-                "Проигрыш",
-                f"Слово было: {self.word.capitalize()}"
+                i18n.tr("game_lose_title"),
+                i18n.tr("game_lose_msg", word=self.word.capitalize())
             )

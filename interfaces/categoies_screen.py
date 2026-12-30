@@ -2,13 +2,14 @@ import customtkinter
 from tkinter import messagebox
 
 import storage
+from i18n import i18n
 
 class CategoriesScreen(customtkinter.CTkFrame):
     def __init__(self, parent):
         super().__init__(parent)
 
         title = customtkinter.CTkLabel(
-            self, text="Выбирите категорию", font=("Arial", 20, "bold")
+            self, text=i18n.tr("categories_title"), font=("Arial", 20, "bold")
         )
         title.pack(pady=20)
 
@@ -19,7 +20,7 @@ class CategoriesScreen(customtkinter.CTkFrame):
             words = storage.load_category(name)
             if words is None:
                 btn = customtkinter.CTkButton(
-                    scroll, text=f"{name} (повреждён)", width=220, height=40,
+                    scroll, text=i18n.tr("categories_broken", name=name), width=220, height=40,
                     fg_color="#B0413E", hover_color="#8C3230",
                     command=lambda n=name: self.warn_broken(n)
                 )
@@ -31,12 +32,12 @@ class CategoriesScreen(customtkinter.CTkFrame):
             btn.pack(pady=6)
 
         customtkinter.CTkButton(
-            self, text="<- назад", width=120,
+            self, text=i18n.tr("game_back"), width=120,
             command=lambda: self.master.show(self.master.menu_frame)
         ).pack(pady=10)
     
     def warn_broken(self, name: str):
         messagebox.showwarning(
-            "Файл повреждён",
-            f"Файл <{name}.json> повреждён или не соответствует формату."
+            i18n.tr("categories_broken_title"),
+            i18n.tr("categories_broken_msg", name=name)
         )

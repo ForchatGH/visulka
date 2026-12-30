@@ -3,13 +3,33 @@ from pathlib import Path
 
 FILE = Path(__file__).resolve().parent / "settings.json"
 
-def load_language() -> str:
+DEFAULTS = {
+    "language": "ru",
+    "theme": "light",
+}
+
+def _load() -> dict:
     try:
-        return json.loads(FILE.read_text(encoding="utf-8")).get("language", "ru")
+        data = json.loads(FILE.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return "ru"
+        data = {}
+    return data if isinstance(data, dict) else {}
+
+def _save(data: dict) -> None:
+    FILE.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+def load_language() -> str:
+    return _load().get("language", DEFAULTS["language"])
 
 def save_language(lang: str) -> None:
-    FILE.write_text(
-        json.dumps({"language": lang}, ensure_ascii=False), encoding="utf-8"
-    )
+    data = _load()
+    data["language"] = lang
+    _save(data)
+
+def load_theme() -> str:
+    return _load().get("theme", DEFAULTS["theme"])
+
+def save_theme(theme: str) -> None:
+    data = {}
+    data["theme"] = theme
+    _save(data)

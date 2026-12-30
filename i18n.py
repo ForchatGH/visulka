@@ -63,6 +63,9 @@ class I18n:
     def set_language(self, lang: str) -> None:
         if lang in self.translations:
             self.language = lang
+    
+    def get_language(self) -> str:
+        return self.language
 
     def tr(self, key: str, **kwargs) -> str:
         text = self.translations.get(self.language, {}).get(key, key)
