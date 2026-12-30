@@ -22,11 +22,11 @@ jobs:
           --collect-all customtkinter
           --hidden-import PIL._tkinter_finder
           --add-data "img:img"
-          --name visulka-0.1.0-linux
+          --name visulka-0.2.0-linux
           main.py
       - uses: actions/upload-artifact@v4
         with:
-          name: visulka-0.1.0-linux
+          name: visulka-0.2.0-linux
           path: dist/
   
 
@@ -43,11 +43,11 @@ jobs:
           --collect-all customtkinter
           --hidden-import PIL._tkinter_finder
           --add-data "img;img"
-          --name visulka-0.1.0-windows
+          --name visulka-0.2.0-windows
           main.py
       - uses: actions/upload-artifact@v4
         with:
-          name: visulka-0.1.0-windows
+          name: visulka-0.2.0-windows
           path: dist/
 
   build-macos:
@@ -63,9 +63,9 @@ jobs:
           --collect-all customtkinter
           --hidden-import PIL._tkinter_finder
           --add-data "img:img"
-          --name visulka-0.1.0-macos
+          --name visulka-0.2.0-macos
           main.py
       - uses: actions/upload-artifact@v4
         with:
-          name: visulka-0.1.0-macos
+          name: visulka-0.2.0-macos
           path: dist/
