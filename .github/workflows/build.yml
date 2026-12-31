@@ -3,7 +3,30 @@ name: Build
 on: [workflow_dispatch]
 
 jobs:
-  build-linux:
+  build-arch:
+    runs-on: ubuntu-latest
+    container: archlinux:base
+    steps:
+      - run: >
+          pacman -Syu --noconfirm
+          git python python-pip tk
+      - uses: actions/checkout@v4
+      - run: |
+          python -m venv venv
+          venv/bin/python -m pip install --upgrade pip
+          venv/vin/python -m pip install -r requirements.txt pyinstaller
+      - run: >
+          venv/vin/pyinstaller --onefile --clean --noconfirm --noconsole
+          --collect-all customtkinter
+          --hidden-import PIL._tkinter_finder
+          --add-data "img:img"
+          --name visulka-0.2.0-arch
+          main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visulka-0.2.0-arch
+          path: dist/
+  build-ubuntu:
     runs-on: ubuntu-latest
     container: ubuntu:24.04
     steps:
