@@ -1,7 +1,15 @@
 import json
+import sys
 from pathlib import Path
 
-FILE = Path(__file__).resolve().parent / "settings.json"
+def _settings_file() -> Path:
+    if getattr(sys, "frozen", False):
+        base = Path.home() / "visulka"
+        base.mkdir(exist_ok=True)
+        return base / "settings.json"
+    return Path(__file__).resolve().parent / "settings.json"
+
+FILE = _settings_file()
 
 DEFAULTS = {
     "language": "ru",
