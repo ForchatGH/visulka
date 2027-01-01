@@ -11,8 +11,6 @@ from interfaces.categoies_screen import CategoriesScreen
 from interfaces.game_screen import GameScreen
 from interfaces.settings_screen import SettingsScreen
 
-from config import VERSION
-
 class App(customtkinter.CTk):
     def __init__(self):
         super().__init__()

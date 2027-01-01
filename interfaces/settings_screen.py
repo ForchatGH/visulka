@@ -21,7 +21,7 @@ class SettingsScreen(customtkinter.CTkFrame):
         self.lang_menu = customtkinter.CTkOptionMenu(
             self,
             values=[i18n.tr(c) for c in LANG_CODES.values()],
-            command=self._change_langeage,
+            command=self._change_language,
         )
         self.lang_menu.set(i18n.tr(LANG_CODES[i18n.get_language()]))
         self.lang_menu.pack(pady=6)
@@ -46,7 +46,7 @@ class SettingsScreen(customtkinter.CTkFrame):
     def _reverse(self, codes: dict) -> dict:
         return {i18n.tr(v): k for k, v in codes.items()}
     
-    def _change_langeage(self, label: str):
+    def _change_language(self, label: str):
         lang = self._reverse(LANG_CODES)[label]
         self.master.set_language(lang, reopen="settings")
 

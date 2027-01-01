@@ -24,6 +24,7 @@ def _load() -> dict:
     return data if isinstance(data, dict) else {}
 
 def _save(data: dict) -> None:
+    FILE.parent.mkdir(parents=True, exist_ok=True)
     FILE.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 def load_language() -> str:
@@ -38,6 +39,6 @@ def load_theme() -> str:
     return _load().get("theme", DEFAULTS["theme"])
 
 def save_theme(theme: str) -> None:
-    data = {}
+    data = _load()
     data["theme"] = theme
     _save(data)
